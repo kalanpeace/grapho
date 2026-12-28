@@ -1,0 +1,48 @@
+[package]
+name = "voice-sketch-linux"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+license = "MIT"
+
+[lib]
+name = "_sketch_linux"
+crate-type = ["cdylib","rlib"]
+test = true
+doctest = false
+
+[[bin]]
+name = "voice-sketch"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[[bin]]
+name = "voice-sketch-panel"
+path = "src/panel.rs"
+required-features = ["desktop"]
+
+[features]
+default = ["desktop"]
+portable = ["dep:regex"]
+desktop = ["portable","dep:cairo-rs", "dep:gtk", "dep:chrono", "dep:base64", "dep:libloading"]
+python = ["dep:pyo3"]
+
+[dependencies]
+pyo3 = { version = "0.27.2", features = ["extension-module", "abi3-py311"], optional = true }
+libc = "0.2"
+serde = {version = "1",features = ["derive"]}
+serde_json = { version = "1", features = ["preserve_order"] }
+gtk = { version = "0.18", features = ["v3_24"], optional = true }
+cairo-rs = { version = "0.18", features = ["png"], optional = true }
+chrono = {version = "0.4", optional = true}
+regex = {version = "1", optional = true}
+base64 = {version = "0.22", optional = true}
+libloading = {version = "0.8", optional = true}
+
+[profile.release]
+strip = "debuginfo"
+
+[profile.release.package.gtk]
+opt-level = 0
+codegen-units = 8

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleIdentifier</key><string>com.kalanpeace.VoiceSketch</string>
+  <key>CFBundleExecutable</key><string>VoiceSketch</string>
+  <key>CFBundleName</key><string>Grapho</string>
+  <key>CFBundleDisplayName</key><string>Grapho</string>
+  <key>CFBundleIconFile</key><string>Grapho</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>1.0.0</string>
+  <key>CFBundleVersion</key><string>10</string>
+  <key>CFBundleGetInfoString</key><string>Grapho · An agent-driven whiteboard for Mac</string>
+  <key>LSMinimumSystemVersion</key><string>26.0</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSMicrophoneUsageDescription</key><string>Save timed captions with your sketch on this Mac. Microphone audio is never saved.</string>
+  <key>NSScreenCaptureUsageDescription</key><string>Record the selected display locally when you choose Record Screen. The live tool cannot read the recording.</string>
+</dict></plist>

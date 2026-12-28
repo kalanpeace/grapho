@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grapho. You draw. The agent draws back.</title>
+<meta name="description" content="A drawing board for your Mac that your AI agent can read and draw on. Keep your chat. Add a pen.">
+<meta property="og:title" content="Grapho. You draw. The agent draws back.">
+<meta property="og:description" content="Keep your chat. Add a pen. A drawing board your AI agent can read and draw on.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#top"><svg viewBox="0 0 42 44" aria-hidden="true"><path d="M30 12C35-2 7 10 5 24 3 39 29 27 31 14 26 30 23 38 14 36 5 33 28 22 37 23"/></svg>Grapho</a>
+  <nav><a href="#alone">Demos</a><a href="#app">The app</a><a href="#local">Open source</a><a href="#install">Install</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="say">
+      <p class="kind">Fully local. Open source. Built in Swift and Rust.</p>
+      <h1><span>You draw.</span> <span>The agent draws back.</span></h1>
+      <p>Open Grapho and draw, type or talk, on a page or right over your screen. Give it to your AI agent, and it can draw back.</p>
+      <div class="go"><a class="main" href="#install">Install for Mac</a><a href="#alone">See it work</a></div>
+    </div>
+    <svg class="show" viewBox="0 0 560 400" role="img" aria-label="You draw a box named Order and an arrow to Kitchen, then type: what comes next? The agent draws an arrow to Pickup in blue.">
+      <g class="ink">
+        <path pathLength="1" data-at=".3" data-for=".7" d="M44 92C80 88 150 90 178 91 182 112 180 140 179 162 140 165 80 163 45 163 41 140 43 112 45 90"/>
+        <path pathLength="1" data-at="1.35" data-for=".35" d="M190 128C212 125 236 129 258 127"/>
+        <path pathLength="1" data-at="1.7" data-for=".2" d="M246 116 259 127 247 139"/>
+        <path pathLength="1" data-at="2.1" data-for=".7" d="M271 91C310 88 372 91 406 90 409 112 408 140 407 163 366 164 306 162 272 164 268 140 270 112 272 89"/>
+      </g>
+      <g class="word"><text x="112" y="134" data-at="1">Order</text><text x="339" y="134" data-at="2.8">Kitchen</text></g>
+      <g class="ink agent">
+        <path pathLength="1" data-at="6" data-for=".35" d="M339 176C341 196 337 212 339 232"/>
+        <path pathLength="1" data-at="6.35" data-for=".2" d="M328 221 339 233 350 220"/>
+        <path pathLength="1" data-at="6.7" data-for=".7" d="M271 246C310 243 372 246 406 245 409 266 408 294 407 317 366 319 306 317 272 318 268 295 270 268 272 244"/>
+      </g>
+      <g class="word agent"><text x="339" y="289" data-at="7.4">Pickup</text></g>
+      <g class="tag"><g data-at=".3"><rect x="44" y="50" width="48" height="25" rx="12.5"/><text x="68" y="67">You</text></g><g class="agent" data-at="5.9"><rect x="421" y="269" width="88" height="25" rx="12.5"/><text x="465" y="286">The agent</text></g></g>
+      <g class="chat"><rect x="44" y="346" width="472" height="42" rx="21"/><text x="66" y="373" id="typed"></text></g>
+    </svg>
+    <ul id="numbers">
+      <li><b>0</b><span>network calls in Grapho’s own code</span></li>
+      <li><b>0</b><span>of 15,000 pen moves took over 1 ms to handle</span></li>
+      <li><b>0.15 ms</b><span>for each stroke the agent draws, 500 in a row</span></li>
+      <li><b>224 ms</b><span>from launch to ready</span></li>
+      <li><b>35 MB</b><span>of memory at most, with an empty board</span></li>
+      <li><b>4.8 MB</b><span>to download</span></li>
+    </ul>
+    <p class="how">Your boards stay on your Mac. What your agent reads goes to its provider. Measured on an M4 Mac with 16 GB. The AI’s own thinking is extra: in tests of a development build on 24 December, Claude Code started drawing about 5 to 8 seconds after a request with Opus 5.5, and about 3 to 3.5 seconds with Sonnet 5.6 at low effort, in chats that were already open. A new or busy chat can be slower.</p>
+  </section>
+
+  <section class="sees source" id="why">
+    <div class="intro"><h2>Not another chat app</h2><p>A pen for the agent you already use.</p></div>
+    <dl>
+      <div><dt>Hard to type</dt><dd>How a system fits together. Which button you mean. Where the next step goes.</dd></div>
+      <div><dt>Easy to draw</dt><dd>A box, an arrow, a circle around the problem.</dd></div>
+      <div><dt>Then ask as usual</dt><dd>In the chat you already have, or in words on the board. The answer can come back as ink.</dd></div>
+    </dl>
+  </section>
+
+  <section class="mode" id="alone">
+    <div class="intro"><h2>Think alone</h2><p>Draw it, copy it, and paste it to any agent that can open files on your Mac. <a href="#local">Connect it once</a> and it can draw back.</p></div>
+    <figure data-film>
+      <div class="stage"><video src="media/alone.mp4" poster="media/alone.jpg" muted playsinline preload="none" aria-label="Simulation. Grapho opens. A checkout system is drawn, and Stripe is circled in red as charged twice. Copy is pressed, the note is pasted to Claude Code, and it draws the fix on the board in blue: an idempotency key."></video><button class="play" type="button" aria-label="Play"></button></div>
+      <div class="lines small"><p><b>Pasted</b><span class="paste"></span></p><p><b>You</b><span></span></p><p class="agent"><b>Agent</b><span></span></p></div>
+      <ol></ol>
+    </figure>
+  </section>
+
+  <section class="mode" id="watch">
+    <div class="intro"><h2>Think together</h2><p>Claude or Codex follows along and draws in blue. You decide.</p></div>
+    <figure data-film>
+      <div class="stage"><video src="media/watch.mp4" poster="media/watch.jpg" muted playsinline preload="none" aria-label="Simulation. Grapho opens. Checkout, Payments and Receipt are drawn, and Follow is turned on. The words add a Refunds step under Payments are typed. The agent draws it in blue, and Keep is pressed."></video><button class="play" type="button" aria-label="Play"></button></div>
+      <ol></ol>
+    </figure>
+  </section>
+
+  <section class="mode" id="talk">
+    <div class="intro"><h2>Talk live</h2><p>Go from the page to your full screen. Circle it, and say what you want.</p></div>
+    <figure data-film>
+      <div class="stage"><video src="media/talk.mp4" poster="media/talk.jpg" muted playsinline preload="none" aria-label="Simulation. A page is sketched on the paper while talking, and the agent draws a bigger button in blue. Draw on screen opens the full Mac screen. A note is underlined, and a small button in the browser is circled. The agent writes a note on the screen, edits the page, then writes what it changed. The page is reloaded, the button is bigger, and a click goes through to the web page."></video><button class="play" type="button" aria-label="Play"></button></div>
+      <div class="lines" id="lines" aria-live="off"><p><b>You</b><span></span></p><p class="agent"><b>Agent</b><span></span></p></div>
+      <ol></ol>
+    </figure>
+    <div class="with">
+      <div><img src="media/claude.png" width="44" height="44" alt=""><b>Claude</b></div>
+      <div><img src="media/codex.svg" width="44" height="44" alt=""><b>Codex</b></div>
+      <p>We’ve tested these two in a live chat. Others that can use tools on your Mac should work too. The films are simulations.</p>
+    </div>
+  </section>
+
+  <section class="sees ui" id="app">
+    <div class="intro"><h2>Every button</h2><p>Most have a shortcut.</p></div>
+    <div class="window"><img src="media/app.jpg" width="2000" height="1300" loading="lazy" alt="The Grapho window with a drawing of a checkout system. A top bar has pages, delete page, screen drawing, co-draw and copy. A toolbar at the bottom has the drawing tools and Dictate."></div>
+    <div class="groups">
+      <div><h3>Draw</h3><ol>
+        <li style="--x:30.85%;--y:86%"><b>Pen</b><kbd>P</kbd></li>
+        <li style="--x:35.2%;--y:86%"><b>Eraser</b><kbd>E</kbd></li>
+        <li style="--x:39.55%;--y:86%"><b>Select</b><kbd>V</kbd><span>Move, copy or delete marks</span></li>
+        <li style="--x:43.8%;--y:86%"><b>More tools</b><kbd>L B A T</kbd><span>Highlighter, box, arrow, text</span></li>
+        <li style="--x:48.1%;--y:86%"><b>Ink</b><kbd>I</kbd><span>Color, thickness, pen feel</span></li>
+        <li style="--x:53.05%;--y:86%"><b>Undo</b><kbd>⌘Z</kbd></li>
+      </ol></div>
+      <div><h3>Pages and view</h3><ol>
+        <li style="--x:26.5%;--y:9.615%"><b>Pages</b><kbd>⌘N</kbd><span>Open, rename or start one</span></li>
+        <li style="--x:38.2%;--y:9.615%"><b>Delete page</b><span>You can bring a drawing back</span></li>
+        <li style="--x:77.5%;--y:9.615%"><b>Draw on screen</b><kbd>S</kbd><span>Draw over any app</span></li>
+        <li style="--x:96.7%;--y:77.54%"><b>Zoom</b><kbd>⌘0</kbd></li>
+      </ol></div>
+      <div><h3>Your agent and your voice</h3><ol>
+        <li style="--x:94.1%;--y:9.615%"><b>Copy</b><kbd>⌘↩</kbd><span>Hand the page to your agent</span></li>
+        <li style="--x:87.1%;--y:9.615%"><b>Co-draw</b><span>Let agents draw, or pause them</span></li>
+        <li style="--x:65.65%;--y:86%"><b>Dictate</b><kbd>M</kbd><span>Speech to text, on your Mac</span></li>
+        <li style="--x:57.95%;--y:86%"><b>Share captions</b><span>Off until you or Follow turn it on</span></li>
+      </ol></div>
+    </div>
+    <div class="panels">
+      <figure><img src="media/ink.png" width="252" height="260" loading="lazy" alt="Four ink colors, three thicknesses, Natural or Uniform pen feel, and Draw and hold"><figcaption><b>Ink</b><span>Natural thins as you speed up. Draw and hold straightens shapes.</span></figcaption></figure>
+      <figure><img src="media/screen.png" width="812" height="54" loading="lazy" alt="The screen toolbar: Paper, Use app, Co-draw, the drawing tools, Dictate and Record"><figcaption><b>On your screen</b><span>The same tools float over your apps. Use app clicks through to what’s below. Record saves the display, without sound.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sees">
+    <div class="intro"><h2>What the agent sees</h2><p>Names, places and order. In your own chat, also a picture of a page with handwriting.</p></div>
+    <dl id="facts"></dl>
+  </section>
+
+  <section class="sees source" id="local">
+    <div class="intro"><h2>Fully local. Fully open source.</h2><p>We checked the code. So can you.</p></div>
+    <dl>
+      <div><dt>Your boards</dt><dd>Files on your Mac. No account.</dd></div>
+      <div><dt>Dictation</dt><dd>On your device, with Apple’s speech model. macOS may download it the first time. Audio is never saved.</dd></div>
+      <div><dt>Network</dt><dd>No network code and no telemetry in Grapho.</dd></div>
+      <div><dt>License</dt><dd>MIT, for all of Grapho’s code. Swift and Rust.</dd></div>
+      <div><dt>What can leave your Mac</dt><dd>Only what your agent reads, or what Follow, the optional prompt hook or a <code>grapho</code> command you run sends. Follow sends the labels and layout of everything drawn on the open page, or over your screen if you’re drawing there, when you pause after drawing or typing, or share a caption. Your recent changes, dictated words, where you pointed, and circled button names if you share those, go too. Follow never sends a picture of your screen. The hook sends the open board’s labels and layout with some messages. It all goes to that agent’s provider, and you choose the agent.</dd></div>
+      <div><dt>Source</dt><dd><a href="https://github.com/kalanpeace/grapho">github.com/kalanpeace/grapho</a></dd></div>
+    </dl>
+    <pre><i># Connect an agent</i>
+claude mcp add --scope user grapho -- grapho mcp
+codex mcp add grapho -- grapho mcp
+
+<i># Or draw from any script</i>
+grapho pen "ring 400 300 90 40"</pre>
+  </section>
+
+  <section class="get" id="install">
+    <h2>Get Grapho</h2>
+    <button id="copy" type="button" aria-label="Copy the install command"><code>brew tap kalanpeace/grapho https://github.com/kalanpeace/grapho
+brew install --cask kalanpeace/grapho/grapho</code><span>Copy</span></button>
+    <p>For Apple silicon Macs on macOS 26, with <a href="https://brew.sh">Homebrew</a>. This early build isn’t notarized by Apple yet. The first time, choose Open Anyway in System Settings → Privacy &amp; Security.</p>
+  </section>
+
+  <section class="asks">
+    <details><summary>Does it replace Claude or Codex?</summary><p>No. Grapho has no AI of its own. It gives the agent you already use a board to read and draw on.</p></details>
+    <details><summary>What does Copy paste?</summary><p>A short note that says where your drawing is saved. No picture and no video. You type your question under it, and the agent opens the drawing on your Mac. If you dictated, the note points to your words too.</p></details>
+    <details><summary>Do I have to talk?</summary><p>No. Type a label on the board, or type to your agent in its own chat. The microphone stays off until you press Dictate.</p></details>
+    <details><summary>Which agents work?</summary><p>Claude and Codex, which we’ve tested. Others that can use local MCP tools should work too. For a live chat, the chat needs a way to use tools on your Mac. Other agents can take a pasted board if they can open files on your Mac.</p></details>
+    <details><summary>Can the agent draw without asking?</summary><p>You choose. Let it draw directly, or approve every suggestion first. ⌘Z takes its ink back, and you can pause agent drawing from the people icon.</p></details>
+    <details><summary>Are these demos real?</summary><p id="truth"></p></details>
+  </section>
+</main>
+
+<footer><span>Press <kbd>⌥</kbd> <kbd>Space</kbd> and start drawing.</span><span>Claude and Codex belong to their owners. Grapho isn’t affiliated with them.</span></footer>
+<script src="demos.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 610" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#f0f6fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#6ea8ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="8" y="8" width="464" height="446" rx="20" fill="none" stroke="#59636e" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="28" y="38" font-size="14.5" font-weight="600" text-anchor="start" fill="#9198a1">On your Mac</text>
+<rect x="120" y="52" width="240" height="70" rx="12" fill="#151b23" stroke="#f0f6fc" stroke-width="2"/><text x="240.0" y="83" text-anchor="middle" font-size="18" font-weight="600" fill="#f0f6fc">Grapho</text><text x="240.0" y="105" text-anchor="middle" font-size="14.5" fill="#9198a1">you draw here</text>
+<rect x="28" y="206" width="176" height="70" rx="12" fill="#151b23" stroke="#f0f6fc" stroke-width="2"/><text x="116.0" y="237" text-anchor="middle" font-size="18" font-weight="600" fill="#f0f6fc">Saved drawing</text><text x="116.0" y="259" text-anchor="middle" font-size="14.5" fill="#9198a1">picture + list of marks</text>
+<rect x="120" y="370" width="240" height="70" rx="12" fill="#151b23" stroke="#f0f6fc" stroke-width="2"/><text x="240.0" y="401" text-anchor="middle" font-size="18" font-weight="600" fill="#f0f6fc">Your agent</text><text x="240.0" y="423" text-anchor="middle" font-size="14.5" fill="#9198a1">such as Claude Code or Codex</text>
+<path d="M150 124V198" fill="none" stroke="#f0f6fc" stroke-width="2.4" stroke-linecap="round" marker-end="url(#i)"/>
+<text x="140" y="166" font-size="14.5" font-weight="400" text-anchor="end" fill="#9198a1">saves</text>
+<path d="M150 278V362" fill="none" stroke="#f0f6fc" stroke-width="2.4" stroke-linecap="round" marker-end="url(#i)"/>
+<text x="140" y="312" font-size="14.5" font-weight="400" text-anchor="end" fill="#9198a1">Copy gives you</text>
+<text x="140" y="331" font-size="14.5" font-weight="400" text-anchor="end" fill="#9198a1">a note to paste</text>
+<path d="M306 124V362" fill="none" stroke="#f0f6fc" stroke-width="2.4" stroke-linecap="round" marker-end="url(#i)"/>
+<text x="296" y="240" font-size="14.5" font-weight="400" text-anchor="end" fill="#9198a1">reads</text>
+<text x="296" y="259" font-size="14.5" font-weight="400" text-anchor="end" fill="#9198a1">it live</text>
+<path d="M336 368V130" fill="none" stroke="#6ea8ff" stroke-width="2.4" stroke-linecap="round" marker-end="url(#b)"/>
+<text x="348" y="240" font-size="14.5" font-weight="600" text-anchor="start" fill="#6ea8ff">draws back</text>
+<text x="348" y="259" font-size="14.5" font-weight="400" text-anchor="start" fill="#6ea8ff">on the board</text>
+<rect x="120" y="528" width="240" height="70" rx="12" fill="#151b23" stroke="#f0f6fc" stroke-width="2"/><text x="240.0" y="559" text-anchor="middle" font-size="18" font-weight="600" fill="#f0f6fc">The agent’s provider</text><text x="240.0" y="581" text-anchor="middle" font-size="14.5" fill="#9198a1">such as Anthropic or OpenAI</text>
+<path d="M224 442V520" fill="none" stroke="#f0f6fc" stroke-width="2.4" stroke-linecap="round" marker-end="url(#i)"/>
+<text x="214" y="485" font-size="14.5" font-weight="400" text-anchor="end" fill="#9198a1">what it read,</text>
+<text x="214" y="504" font-size="14.5" font-weight="400" text-anchor="end" fill="#9198a1">your question</text>
+<path d="M256 526V448" fill="none" stroke="#f0f6fc" stroke-width="2.4" stroke-linecap="round" marker-end="url(#i)"/>
+<text x="268" y="495" font-size="14.5" font-weight="400" text-anchor="start" fill="#9198a1">the answer</text>
+</svg>

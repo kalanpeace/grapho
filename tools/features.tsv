@@ -1,0 +1,32 @@
+# name<TAB>file<TAB>text that must be in it. Add a line with each new feature.
+# Removing or changing a line needs Kalan's yes.
+Agent reads the board	linux/sketch-core/src/reader/mcp.rs	"check_sketch"
+Agent suggests marks	macos/VoiceSketch/native/src/canvas.rs	"name":"add_sketch"
+Agent opens Grapho	macos/VoiceSketch/native/src/canvas.rs	"name":"open_sketch"
+Agent points at a circle	macos/VoiceSketch/native/src/canvas.rs	"name":"point_sketch"
+Agent draws real ink	macos/VoiceSketch/native/src/pen.rs	"name":"draw_ink"
+Keep or dismiss a suggestion	macos/VoiceSketch/AgentCanvas.swift	func reviewSuggestion(keep: Bool)
+Turn off direct drawing	macos/VoiceSketch/Follow.swift	Agents draw directly
+Follow with Codex or Claude	macos/VoiceSketch/Follow.swift	Follow with \(provider)
+Watch ink from the terminal	linux/sketch-core/src/reader/delivery.rs	--watch-ink
+Choose to share captions	macos/VoiceSketch/Commands.swift	Share new captions with agents
+Draw and hold	macos/VoiceSketch/InkPanel.swift	Draw and hold
+Name a circled control	macos/VoiceSketch/CircleLookup.swift	func toggleControlNames()
+Circled names reach the agent	macos/VoiceSketch/AgentCanvas.swift	circleLookup.enrich(
+Follow reacts to drawing	macos/VoiceSketch/Follow.swift	"--follow"
+A request made during a review is kept	linux/sketch-core/src/reader/delivery.rs	"after-review"
+Map of the board for agents	macos/VoiceSketch/native/src/scene.rs	pub fn map(
+Place ink by name	macos/VoiceSketch/native/src/scene.rs	pub const NAMED
+Erase whole marks	macos/VoiceSketch/InkPanel.swift	"Whole mark"
+Clear the page and undo it	macos/VoiceSketch/Selection.swift	func clearAll()
+Delete from a right-click	macos/VoiceSketch/Selection.swift	func contextMenu(
+Undo a delete after changing pages	macos/VoiceSketch/Canvas.swift	func remember(
+Follow answers typed requests	linux/sketch-core/src/reader/delivery.rs	"typed_text"
+Saved boards list their labels	linux/sketch-core/src/evidence/context.rs	"labels":
+A far mark gets its own picture	macos/VoiceSketch/native/src/board.rs	main_view(
+Ring several things at once	macos/VoiceSketch/native/src/scene.rs	ring NAME + NAME + NAME
+Follow sends the whole board	linux/sketch-core/src/reader/delivery.rs	canvas::whole(key
+Follow waits for removals to be saved	linux/sketch-core/src/reader/delivery.rs	source.unsaved()
+Board reads wait for removals to be saved	linux/sketch-core/src/reader/mcp.rs	reader.check_saved(
+Rename a page	macos/VoiceSketch/PageTools.swift	func renamePage()
+Delete a page and bring it back	macos/VoiceSketch/PageTools.swift	func restorePage()

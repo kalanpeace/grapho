@@ -1,0 +1,233 @@
+<!doctype html><meta charset="utf-8">
+<!-- The films, on a pretend Mac desktop. The apps, the site and the agent’s lines are staged.
+     The Grapho window and toolbars are the app’s own pictures. -->
+<style>
+* { margin: 0; box-sizing: border-box; }
+body { background: #fcfbf8; overflow: hidden; font: 16px/1.45 Inter, -apple-system, sans-serif; color: #20242a; }
+#film { position: absolute; left: 0; top: 0; width: 1280px; height: 832px; overflow: hidden; }
+#desk { position: absolute; inset: 0; transform-origin: 0 0; background: linear-gradient(160deg, #9db9d8, #c6cfe0 55%, #e6d3c6); }
+.hill { position: absolute; left: 0; top: 0; }
+.win { position: absolute; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #0002, 0 12px 28px -8px #0006; }
+.lights { position: absolute; left: 14px; top: 13px; display: flex; gap: 8px; } .lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; } .lights i + i { background: #febc2e; } .lights i + i + i { background: #28c840; }
+#menubar { position: absolute; inset: 0 0 auto; height: 26px; background: #ffffffb8; display: flex; gap: 20px; align-items: center; padding: 0 16px; font-size: 13.5px; }
+#menubar b { font-weight: 650; } #menubar span:last-child { margin-left: auto; }
+#dock { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); height: 60px; padding: 0 9px; border-radius: 18px; background: #ffffff80; box-shadow: 0 0 0 1px #fff6; display: flex; gap: 9px; align-items: center; }
+#dock div { width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; position: relative; } #dock div.on::after { content: ''; position: absolute; bottom: -6px; width: 4px; height: 4px; border-radius: 2px; background: #20242a; }
+#notes { left: 24px; top: 44px; width: 448px; height: 186px; background: #fffdf6; padding: 12px 24px; }
+#notes h1 { font-size: 13.5px; font-weight: 600; text-align: center; color: #636a75; margin-bottom: 16px; } #notes h2 { font-size: 21px; line-height: 1.2; margin-bottom: 9px; } #notes p { font-size: 18px; line-height: 33px; }
+#claude { left: 24px; top: 248px; width: 448px; height: 424px; background: #fcfbf8; }
+#claude header { height: 52px; padding: 0 18px 0 84px; background: #fff; border-bottom: 1px solid #20242a17; display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 17px; } #claude header img { width: 24px; border-radius: 6px; } #claude .lights { top: 20px; }
+#log { padding: 16px 20px; font-size: 17px; } #log .you { background: #f1efe9; border-radius: 13px; padding: 10px 14px; font-weight: 500; margin-bottom: 14px; } #log .row { color: #636a75; margin-bottom: 7px; } #log .row b { color: #20242a; font-weight: 550; } #log .say { margin-top: 13px; }
+#input { position: absolute; left: 16px; right: 16px; bottom: 16px; min-height: 48px; border-radius: 13px; background: #fff; border: 1.5px solid #20242a26; padding: 11px 14px; font-size: 17px; } #input.on { border-color: #2068d6; } #input em { font-style: normal; color: #9a9fa8; }
+.caret { display: inline-block; width: 2px; height: 19px; background: #2068d6; vertical-align: -3px; }
+#web { left: 492px; top: 44px; width: 764px; height: 628px; }
+#web header { height: 44px; background: #f3f3f4; border-bottom: 1px solid #0001; } #url { position: absolute; left: 190px; right: 190px; top: 8px; height: 28px; border-radius: 8px; background: #fff; text-align: center; font-size: 13.5px; line-height: 28px; color: #636a75; }
+.page { position: absolute; inset: 44px 0 0; } .page > * { position: absolute; }
+.brand { left: 48px; top: 26px; font: 600 21px 'Source Serif 4', 'Liberation Serif', serif; } .nav { right: 34px; top: 28px; display: flex; gap: 24px; font-size: 15px; }
+#go { left: 48px; border-radius: 40px; background: #147a63; color: #fff; font-weight: 600; display: grid; place-items: center; box-shadow: 0 5px 12px -5px #147a6399; }
+#menu h1 { left: 48px; top: 88px; font: 600 46px 'Liberation Serif', serif; } #menu .item { width: 300px; display: flex; justify-content: space-between; border-bottom: 1px solid #20242a22; padding: 8px 0; font-size: 18px; } #menu .item span { color: #147a63; font-weight: 600; }
+#bar { position: absolute; left: 234px; top: 688px; width: 812px; height: 54px; filter: drop-shadow(0 3px 9px #20242d3b); }
+svg { position: absolute; inset: 0; overflow: visible; }
+.label { position: absolute; font-size: 21px; line-height: 27px; letter-spacing: -.01em; color: #2068d6; background: #fffffff0; padding: 0 3px; border-radius: 3px; }
+.mic { position: absolute; width: 106px; height: 38px; border-radius: 19px; background: #b73528; color: #fff; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 7px; } .mic span { display: flex; align-items: center; gap: 1.5px; width: 18px; } .mic i { width: 2.5px; border-radius: 2px; background: #fff; }
+#says { position: absolute; left: 50%; top: 622px; transform: translateX(-50%); padding: 9px 22px; border-radius: 24px; background: #b73528; color: #fff; font-size: 23px; font-weight: 600; white-space: nowrap; box-shadow: 0 6px 18px -6px #0008; }
+#end { position: absolute; inset: 0; background: #fcfbf8; display: grid; place-content: center; justify-items: center; gap: 22px; text-align: center; } #end img { width: 120px; } #end h1 { font: 700 62px/1.15 Inter, sans-serif; letter-spacing: -.035em; } #end h1 b { color: #2068d6; font-weight: 700; }
+#tag { position: absolute; left: 16px; bottom: 12px; font-size: 13px; font-weight: 500; color: #fff; background: #20242a8c; padding: 3px 10px; border-radius: 9px; }
+.g { background: #fcfbf7 url(dots.png) 30px 0 / 184px; } .g .top { position: absolute; inset: 0 0 auto; height: 62px; background: #fffefc; border-bottom: 1px solid #e2e1dc; } .g .top img, .g .dock, .g .zoom { position: absolute; }
+.g .lights { left: 10px; top: 10px; gap: 11px; } .g .dock { left: 50%; bottom: 23px; transform: translateX(-50%); width: 435px; height: 54px; filter: drop-shadow(0 3px 9px #20242d3b); } .g .dock > img { width: 435px; display: block; }
+.review { position: absolute; right: 300px; top: 14px; display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 500; } .review span { width: 78px; text-align: center; } .review b { width: 84px; height: 34px; border-radius: 17px; background: #2858d7; color: #fff; display: grid; place-items: center; font-weight: 600; }
+.icon { position: absolute; border-radius: 10px; } .icon svg { position: static; display: block; }
+#pop { position: absolute; left: 846px; top: 100px; width: 226px; padding: 6px; border-radius: 11px; background: #f7f7f8; box-shadow: 0 0 0 1px #0002, 0 10px 26px -6px #0006; font-size: 15px; } #pop div { padding: 5px 11px; border-radius: 6px; } #pop .hot { background: #2f6bea; color: #fff; }
+#sheet { position: absolute; left: 380px; top: 130px; width: 520px; padding: 26px; border-radius: 18px; background: #f7f7f8; box-shadow: 0 0 0 1px #0002, 0 18px 44px -8px #0007; text-align: center; } #sheet h3 { font-size: 19px; margin-bottom: 8px; } #sheet p { font-size: 15px; line-height: 1.4; color: #3b414b; margin-bottom: 14px; } #sheet button { width: 160px; height: 38px; margin: 0 4px; border: 0; border-radius: 10px; font: 600 15px Inter; background: #e3e3e6; color: #20242a; } #sheet button.go { background: #2f6bea; color: #fff; }
+#reload { position: absolute; left: 88px; top: 12px; }
+#told { position: absolute; top: 117px; text-align: center; font: 500 12.5px Inter; color: #636a75; }
+.paste { font: 12.5px/1.5 'JetBrains Mono', monospace; font-weight: 400; overflow-wrap: anywhere; color: #3b414b; } .tag2 { font-size: 13px; font-weight: 600; color: #2068d6; margin-bottom: 3px; } .ask { margin-top: 7px; font-weight: 550; }
+#ink text { font: 22px Inter, sans-serif; letter-spacing: -.02em; }
+#key { position: absolute; left: 1050px; top: 560px; transform: translateX(-50%); padding: 8px 18px; border-radius: 12px; background: #20242a; color: #fff; font-size: 20px; font-weight: 600; }
+#strip { position: absolute; left: 0; top: 0; width: 1280px; height: 88px; display: flex; align-items: center; padding: 0 28px; gap: 10px; } #strip span { padding: 9px 20px; border-radius: 24px; font-size: 24px; font-weight: 600; letter-spacing: -.02em; color: #9298a2; } #strip span.on { background: #20242a; color: #fff; }
+#step { margin-left: auto; font-size: 32px; font-weight: 700; letter-spacing: -.03em; } body.strip #film { top: 88px; }
+</style>
+<div id="strip"><span>Think alone</span><span>Think together</span><span>Talk live</span><div id="step"></div></div>
+<div id="film"><div id="desk">
+  <svg class="hill" viewBox="0 0 1280 832"><path d="M0 560C260 440 470 610 720 520S1120 400 1280 470V832H0Z" fill="#7f9cc0"/><path d="M0 690C300 590 560 740 830 650S1160 600 1280 620V832H0Z" fill="#5f7fa8"/></svg>
+  <div id="menubar"><b id="active"></b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><span>Tue 10:24</span></div>
+  <div id="tag">Simulated desktop</div>
+  <div id="dock">
+    <div class="on" id="app" style="background:#fff"><svg width="30" height="30" viewBox="0 0 40 40" style="position:static" fill="none" stroke="#2858d7" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 12C35 -2 7 10 5 24C3 39 29 27 31 14C26 30 23 38 14 36C5 33 28 22 37 23"/></svg></div>
+    <div class="on" style="background:#3d8bd9"><svg width="26" height="26" viewBox="0 0 26 26" style="position:static" fill="none" stroke="#fff" stroke-width="2"><circle cx="13" cy="13" r="10"/><path d="M3 13h20M13 3c-7 6-7 14 0 20M13 3c7 6 7 14 0 20"/></svg></div>
+    <div class="on" style="background:#f6cf57"><svg width="26" height="26" viewBox="0 0 26 26" style="position:static" stroke="#7a5b0c" stroke-width="2.2" stroke-linecap="round"><path d="M6 8h14M6 13h14M6 18h9"/></svg></div>
+    <div class="on" style="background:#20242a"><svg width="26" height="26" viewBox="0 0 26 26" style="position:static" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5-5 5M13 19h8"/></svg></div>
+  </div>
+  <div class="win" id="web"><header></header><div class="lights"><i></i><i></i><i></i></div><div id="url"></div><svg id="reload" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#636a75" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8A5.5 5.5 0 1 1 11.6 3.8M11.9 1.2V4.2H8.9"/></svg>
+    <div class="page" id="home"><div class="brand">Slow Cup</div><div class="nav"><span>Menu</span><span>Visit</span><span>About</span></div>
+      <img src="headline.png" style="left:38px;top:146px;width:399px"><img src="cup.png" style="left:488px;top:116px;width:242px;border-radius:9px"><div id="go">See the menu</div></div>
+    <div class="page" id="menu"><div class="brand">Slow Cup</div><div class="nav"><span style="color:#147a63">Menu</span><span>Visit</span><span>About</span></div><h1>The menu</h1>
+      <div class="item" style="left:48px;top:168px">Espresso <span>$3</span></div><div class="item" style="left:48px;top:214px">Flat white <span>$4</span></div><div class="item" style="left:48px;top:260px">Pour over <span>$5</span></div>
+      <div class="item" style="left:400px;top:168px">Banana bread <span>$4</span></div><div class="item" style="left:400px;top:214px">Almond bun <span>$4</span></div><div class="item" style="left:400px;top:260px">Oat cookie <span>$3</span></div></div></div>
+  <div class="win" id="notes"><div class="lights"><i></i><i></i><i></i></div><h1>Notes</h1><h2>Site fixes</h2><p>Nobody finds the menu button</p><p>Add opening hours</p></div>
+  <div class="win" id="claude"><div class="lights"><i></i><i></i><i></i></div><header><img src="../../media/claude.png">Claude Code</header><div id="log"></div><div id="input"></div></div>
+  <div class="win g" id="board"><div class="top"><img src="head-left.png" style="left:85px;top:0;width:295px"><img src="head-right.png" style="right:0;top:0;width:300px"><div class="icon" id="stopper" style="right:113px;top:13px;width:34px;height:37px;background:#e8edf8;display:grid;place-items:center"><svg width="21" height="21" viewBox="0 0 21 21" fill="none" stroke="#2858d7" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="8.6"/><rect x="7.3" y="7.3" width="6.4" height="6.4" rx="1.2" fill="#2858d7" stroke="none"/></svg></div><div class="review" id="review"><span>Dismiss</span><b>✓&nbsp; Keep</b></div></div>
+    <div class="lights"><i></i><i></i><i></i></div><img class="zoom" src="zoom.png" style="right:0;bottom:15px;width:65px"><div class="dock"><img id="tools"><div class="mic" id="mic1" style="left:321px;top:8px"></div></div></div>
+  <svg id="ink"></svg>
+  <img id="bar"><div class="mic" id="mic2" style="left:797px;top:696px"></div><div class="icon" id="scope" style="left:435px;top:696px;width:38px;height:38px;background:#fffefc;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#20242d" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7.6"/><path d="M11 1.6v5.6M11 14.8v5.6M1.6 11h5.6M14.8 11h5.6"/></svg></div>
+  <div id="pop"><div>Follow with Codex…</div><div class="hot">Follow with Claude…</div></div>
+  <div id="sheet"><h3>Let Claude follow this board?</h3><p>Co-draw and caption sharing will turn on. When you pause after drawing or typing, the labels and layout of everything drawn on this surface, even out of view, go to Claude, with your recent changes and laser positions. It may treat words you type on the board as a request. Each new caption, including ordinary conversation, can go too, with the same board and earlier shared captions. This uses your signed-in CLI and plan.</p><p>Grapho keeps audio and screen pixels on this Mac. Choose Dictate when you’re ready. Stop from the Claude button or switch surfaces.</p><button>Cancel</button><button class="go">Start following</button></div><div id="key"></div><div id="told"></div>
+  <svg id="hand"><circle r="15" fill="none" stroke="#2068d6" stroke-width="3"/><path d="M0 0V19.5L4.6 15.4 7.6 22.4 10.9 21 7.9 14.2H14Z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>
+</div>
+<div id="says"></div>
+<div id="end"><img src="../logo.svg"><h1>Fully local.<br><b>Your agent draws back.</b></h1></div></div>
+<script>
+// The desktop is drawn from the clock alone: draw(scene, t). desk.mjs steps it.
+const $ = id => document.getElementById(id), clamp = x => Math.max(0, Math.min(1, x)), ease = x => (x = clamp(x), x * x * (3 - 2 * x))
+const span = (t, a, b) => clamp((t - a) / (b - a)), show = (id, on) => { $(id).style.visibility = on ? 'visible' : 'hidden' }, put = (id, html) => { if ($(id).innerHTML !== html) $(id).innerHTML = html }
+const RED = '#D04535', BLUE = '#2068D6', INK = '#20242A'
+const line = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n))
+const curve = (a, b, c) => line(50, u => [(1-u)**2*a[0] + 2*u*(1-u)*b[0] + u*u*c[0], (1-u)**2*a[1] + 2*u*(1-u)*b[1] + u*u*c[1]])
+const head = (tip, angle, size = 14) => [.55, 0, -.55].map(k => k ? [tip[0] - size * Math.cos(angle + k), tip[1] - size * Math.sin(angle + k)] : tip)
+const ring = (x, y, rx, ry) => line(90, u => { const a = (-115 + 385 * u) * Math.PI / 180; return [x + rx * (1 + .03 * u) * Math.cos(a), y + ry * (1 + .05 * u) * Math.sin(a)] })
+const along = c => c.flatMap((p, i) => i ? line(14, u => [c[i-1][0] + (p[0] - c[i-1][0]) * u + Math.sin(u * 3) * 1.1, c[i-1][1] + (p[1] - c[i-1][1]) * u + Math.sin(u * 3) * 1.1]) : [])
+const rect = (x, y, w, h, r = 8) => { const p = [[x + r, y]]; for (const [cx, cy, from] of [[x + w - r, y + r, -90], [x + w - r, y + h - r, 0], [x + r, y + h - r, 90], [x + r, y + r, 180]]) for (let k = 0; k <= 90; k += 15) { const q = [cx + r * Math.cos((from + k) * Math.PI / 180), cy + r * Math.sin((from + k) * Math.PI / 180)], o = p.at(-1), n = Math.ceil(Math.hypot(q[0] - o[0], q[1] - o[1]) / 7); for (let i = 1; i <= n; i++) p.push([o[0] + (q[0] - o[0]) * i / n, o[1] + (q[1] - o[1]) * i / n]) } p.push([x + r + 6, y - 1]); return p.map(([a, b]) => [a + .6 * Math.sin(b / 23 + x), b + .6 * Math.sin(a / 31 + y)]) }
+// Marks: from, to, color, points, whose, filled. Words: from, to, color, text, x, y, anchor.
+const YOU = 'you', CLAUDE = 'claude'
+const mark = (a, b, color, points, who, fill) => ({ a, b, color, points, who, fill }), word = (a, b, color, text, x, y, who, anchor = 'middle') => ({ a, b, color, text, x, y, who, anchor })
+const tipOf = (p, q) => head(q, Math.atan2(q[1] - p[1], q[0] - p[0])), long = points => points.reduce((n, p, i) => i ? n + Math.hypot(p[0] - points[i-1][0], p[1] - points[i-1][1]) : 0, 0)
+
+// Everything plays at real speed. Your hand: seven letters a second, and a box of this size takes about a second.
+const hand = (t, marks = []) => ({
+  marks, get t() { return t }, wait(s) { return t += s },
+  stroke(points, color = INK, fill) { const a = t; t += .35 + long(points) / 520; marks.push(mark(a, t, color, points, YOU, fill)); return this },
+  type(text, x, y, color = INK, anchor) { const a = t += .5; t += text.length / 7; marks.push(word(a, t, color, text, x, y, YOU, anchor)); t += .4; return this },
+  box(x, y, text, w = 134, h = 54) { return this.stroke(rect(x, y, w, h), INK, true).type(text, x + w / 2, y + h / 2 + 8) },
+  arrow(p, q) { this.stroke([p, q]); t += .12; this.stroke(tipOf(p, q)); t += .4; return this } })
+// The agent's marks land together, and the app traces each one in 0.08 s.
+const drew = (a, ...marks) => marks.flat().map(m => ({ ...m, a, b: a + .08, color: BLUE, who: CLAUDE }))
+const box = (x, y, text, w, h) => [mark(0, 0, BLUE, rect(x, y, w, h), CLAUDE, true), word(0, 0, BLUE, text, x + w / 2, y + h / 2 + 8, CLAUDE)], arrow = (p, q) => [mark(0, 0, BLUE, [p, q]), mark(0, 0, BLUE, tipOf(p, q))]
+// The agent's waits in seconds. site/README.md says where each one comes from.
+const WAIT = { opens: .21, heard: 1.2, read: 2.2, fix: 5.7, answer: 7.5, connect: .3, suggest: 2.6, reply: 3,
+  first: .1, second: 1, asks: 4.5, look: 5.5, edit: 7.2, tells: 8.4 }  // The last four count from when the first phrase arrives.
+
+const SCENES = {}, READY = 1 + WAIT.opens
+const X = [58, 256, 454], Y = [178, 312], W = 134
+{ // Think alone.
+  const h = hand(2.3), go = (c, r) => h.arrow([X[c] + W + 8, Y[r] + 27], [X[c + 1] - 8, Y[r] + 27]), back = (c, r) => h.arrow([X[c] - 8, Y[r] + 27], [X[c - 1] + W + 8, Y[r] + 27])
+  h.box(X[0], Y[0], 'Checkout'); go(0, 0); h.box(X[1], Y[0], 'Pay queue'); go(1, 0); h.box(X[2], Y[0], 'Pay worker').arrow([521, 242], [521, 303]).box(X[2], Y[1], 'Stripe')
+  back(2, 1); h.box(X[1], Y[1], 'Webhooks'); back(1, 1); h.box(X[0], Y[1], 'Orders DB').type('retry after 5 s', 521, 160).type('takes up to 8 s', 540, 281, INK, 'start')
+  const red = h.wait(.5); h.wait(.5); h.stroke(ring(521, 339, 86, 44), RED).type('charged twice', 618, 347, RED, 'start')
+  const ask = 'Why are customers charged twice? Draw the fix.', copy = h.wait(1), chat = copy + 1.6, paste = chat + .6, typing = paste + 1, sent = typing + ask.length / 7 + .5, ink = sent + WAIT.fix, said = sent + WAIT.answer
+  h.marks.push(...drew(ink, arrow([521, 448], [521, 396]), box(425, 450, 'Idempotency key', 192, 54), word(0, 0, BLUE, 'same key on retry', 521, 534)))
+  SCENES.alone = { end: said + 3.6, mode: 0, marks: h.marks, board: [24, 44, 800, 690], claude: [844, 44, 412, 690], opens: READY, red, notes: [[copy, 5, 'Copied for your agent. This board stays open.']],
+    at: { draw: 2, copy: copy - .7, paste, typing, typed: sent - .5, ink, said, still: said + 1 },
+    steps: [[0, 'Open Grapho'], [2, 'You draw'], [copy - .7, 'Give it to your agent'], [ink - .2, 'It draws back', BLUE]],
+    clicks: [[1, [541, 796]], [copy, [776, 75]], [chat, [960, 700]]], rest: [[paste + .4, [1180, 640]], [999, [1180, 640]]],
+    log(t) {
+      const note = '<div class="tag2">Pasted from Grapho</div><div class="paste">Read my Grapho sketch on this Mac.<br>~/.local/share/local-voice/sketches/checkout/brief.json<br>See paper-001.png for the drawing.<br>Use drawing.json for corrections. Ask if my intent is unclear.</div>'
+      const typed = ask.slice(0, Math.floor(span(t, typing, sent - .5) * ask.length)), caret = t % 1 < .55 || (t > typing && t < sent - .5) ? '<span class="caret"></span>' : ''
+      return { on: t > chat, key: t > paste && t < paste + .7 ? '⌘V &nbsp;Paste' : '',
+        input: t > sent || t < chat ? '<em>Ask Claude</em>' : t < paste + .15 ? caret : note + '<div class="ask">' + typed + caret + '</div>',
+        log: t > sent ? `<div class="you">${note}<div class="ask">${ask}</div></div>` + rows(t, [[sent + WAIT.read, 'Read <b>your drawing</b>'], [ink, 'Drew <b>the fix on your board</b>']]) + (t > said ? '<div class="say">The worker retries after 5 s while Stripe takes 8, so send an idempotency key.</div>' : '<div class="row">Thinking…</div>') : '' }
+    } }
+}
+{ // Think together. Follow, the question before it starts, and Keep.
+  const h = hand(2.3).box(230, 275, 'Checkout', 160, 66).arrow([400, 308], [482, 308]).box(492, 275, 'Payments', 160, 66).arrow([662, 308], [744, 308]).box(754, 275, 'Receipt', 160, 66)
+  const icon = h.wait(.9), menu = icon + 1.1, follow = menu + 3.2, ready = follow + WAIT.connect
+  h.wait(ready + .5 - h.t); const typing = h.t; h.type('add a Refunds step under Payments', 230, 235, INK, 'start')
+  const ink = h.t + WAIT.suggest, keep = ink + 2.8
+  h.marks.push(...drew(ink, arrow([572, 351], [572, 430]), box(492, 440, 'Refunds', 160, 66)))
+  SCENES.together = { end: keep + 2.6, mode: 1, marks: h.marks, board: [140, 44, 1000, 690], opens: READY, follow, ready, menu: [icon + .05, menu], sheet: [menu, follow], review: [ink, keep],
+    notes: [[follow, WAIT.connect, 'Connecting to Claude…'], [ready, 7, 'Claude is following your drawing. Choose Dictate to talk.'], [keep, 2.5, 'Kept on paper &nbsp; · &nbsp; ⌘Z to undo']],
+    at: { draw: 2, follow: icon - .5, typing, ink, still: ink + 1.5 },
+    steps: [[0, 'Open Grapho'], [2, 'You draw'], [icon - .5, 'Your agent follows'], [typing, 'You type'], [ink - .2, 'It draws back', BLUE], [keep - .5, 'You keep it']],
+    clicks: [[1, [541, 796]], [icon, [1010, 75]], [menu, [950, 158]], [follow, [725, 451]], [keep, [798, 75]]], rest: [[h.t + .6, [700, 420]], [ink + .6, [700, 420]], [keep + .8, [760, 180]], [999, [760, 180]]] }
+}
+{ // Talk live. From the paper out to the whole Mac.
+  const TIP = [519, 455], p = hand(2.1), wave = (x, y, w, k) => line(40, u => [x + w * u, y + 5 * Math.sin(u * k)])
+  p.stroke(along([[330, 180], [680, 182], [681, 510], [331, 508], [329, 178]])); p.wait(.4)
+  const first = p.t; p.stroke(wave(372, 240, 215, 22)); p.wait(.35); p.stroke(wave(372, 280, 150, 16)); p.wait(.4); p.stroke(rect(372, 428, 100, 42), INK, true)
+  const heard = first + 2.9 + WAIT.heard, ink = heard + WAIT.reply, full = ink + 2.6, gone = full + .75, red = gone + 1.1
+  p.marks.push(...drew(ink, box(372, 312, 'Get started', 170, 58), word(0, 0, BLUE, 'Bigger, right after the text', 372, 404, CLAUDE, 'start')))
+  const o = hand(red + .6), second = o.t; o.stroke(line(40, u => [52 + 262 * u, 158 + 1.8 * Math.sin(u * 7)]), RED); o.wait(.35); o.stroke(curve([326, 146], [505, 170], TIP), RED); o.wait(.12); o.stroke(head(TIP, 1.5), RED); o.wait(.4)
+  o.stroke(ring(612, 502, 112, 47), RED)
+  const says = Math.max(second, o.t - 3.1), quiet = says + 3.1, heard1 = quiet + WAIT.first, heard2 = quiet + WAIT.second
+  const asks = heard1 + WAIT.asks, look = heard1 + WAIT.look, edit = heard1 + WAIT.edit, tells = heard1 + WAIT.tells, use = tells + 3.2, reload = use + 1.5, click = reload + 1.7
+  const say = text => word(0, 0, BLUE, text, 520, 596, CLAUDE, 'start')
+  o.marks.push(...drew(asks, say('Bigger button? Say “change it”')).map(m => ({ ...m, gone: tells })), ...drew(tells, say('Changed: button text 13 → 22 px, more padding. Reload to see.')))
+  SCENES.live = { end: click + 2.4, mode: 2, marks: p.marks, over: o.marks, board: [140, 60, 1000, 650], claude: [24, 248, 448, 424], apps: true, full, gone, red, talk: 1.05, grow: reload + .1, use, menuPage: click + .1,
+    at: { full: full - .6, over: second, asked: says, askedFor: 3.1, ink: asks, said: tells, reload, still: reload + .8 },
+    steps: [[0, 'You talk and draw'], [ink - .2, 'It draws back', BLUE], [full - .6, 'Go full screen'], [second, 'You talk and draw'], [asks - .2, 'It draws back', BLUE], [use - .5, 'Click right through']],
+    speech: [[first, first + 2.9, heard, 'This page needs a button people can find.'], [says, quiet, heard2, 'Nobody finds this one. Make it bigger.']],
+    clicks: [[1, [796, 660]], [full, [905, 91]], [use, [323, 716]], [reload, [592, 64]], [click, [630, 506]]], rest: [[0, [760, 540]], [p.t + .7, [560, 560]], [full - 1.2, [560, 560]], [o.t + .9, [900, 470]], [use - 1.1, [900, 470]], [999, [630, 506]]],
+    log: t => ({ input: '<em>Ask Claude</em>', log: '<div class="you">Watch my Grapho board and draw back as I talk. On paper, only draw. On my screen, edit index.html when I ask, then draw a note on my screen about what you changed.</div>' + rows(t, [[heard1, 'Heard <b>“Nobody finds this one.”</b>'], [asks, 'Drew <b>on your screen</b>'], [look, 'Heard <b>“Make it bigger.”</b>'], [edit, 'Edited <b>index.html</b>'], [tells, 'Drew <b>on your screen</b>']]) + (t < heard1 ? '<div class="row">Listening…</div>' : t < tells ? '<div class="row">Thinking…</div>' : '') }) }
+}
+SCENES.end = { end: 2.4, card: true, steps: [] }
+const rows = (t, list) => list.filter(r => t > r[0]).map(r => `<div class="row">${r[1]}</div>`).join('')
+
+for (const s of Object.values(SCENES)) if (!s.card) {
+  // Cursor stops: where each of your marks starts and ends, each click, and each rest.
+  s.mine = [...s.marks, ...(s.over ?? [])].filter(m => m.who === YOU)
+  s.stops = [...s.clicks.map(c => [...c, 1]), ...s.rest, ...s.mine.flatMap(m => m.points ? [[m.a, m.points[0]], [m.b, m.points.at(-1)]] : [[m.a, [m.x + (m.anchor === 'middle' ? -36 : 8), m.y + 4]]])].sort((a, b) => a[0] - b[0])
+  if (s.stops[0][0] > 0) s.stops.unshift([0, [640, 560]])
+}
+const cursor = (s, t) => {
+  const m = s.mine.find(m => m.points && t >= m.a && t <= m.b)
+  if (m) { const f = span(t, m.a, m.b) * (m.points.length - 1), i = Math.min(Math.floor(f), m.points.length - 2), u = f - i; return [0, 1].map(k => m.points[i][k] + (m.points[i + 1][k] - m.points[i][k]) * u) }
+  const i = Math.max(1, s.stops.findIndex(p => p[0] >= t)), a = s.stops[i - 1], b = s.stops[i], u = ease(span(t, Math.max(a[0], b[0] - 1.1), b[0] - (b[2] ? .1 : 0)))
+  return [a[1][0] + (b[1][0] - a[1][0]) * u, a[1][1] + (b[1][1] - a[1][1]) * u]
+}
+const cutTo = (points, u) => { const f = u * (points.length - 1), n = Math.floor(f), out = points.slice(0, n + 1); if (n < points.length - 1) out.push([0, 1].map(k => points[n][k] + (points[n + 1][k] - points[n][k]) * (f - n))); return out }
+const inked = (list, t, halo) => list.filter(m => t > m.a && !(t > m.gone)).map(m => {
+  if (m.text) {
+    const text = m.text.slice(0, Math.ceil(span(t, m.a, m.b) * m.text.length)), whole = widths[m.text], x = m.anchor === 'middle' ? m.x - whole / 2 : m.x
+    return (halo ? `<rect x="${x - 4}" y="${m.y - 21}" width="${whole + 8}" height="28" rx="3" fill="#fffffff0"/>` : '') + `<text x="${x}" y="${m.y}" fill="${m.color}">${text}</text>`
+  }
+  const d = 'M' + cutTo(m.points, span(t, m.a, m.b)).map(p => p.map(v => v.toFixed(1)).join(' ')).join('L')
+  return [...(halo ? [['#ffffffd9', 5]] : []), [m.color, 3]].map(([c, w]) => `<path d="${d}" fill="${m.fill && t > m.b ? m.color : 'none'}" fill-opacity=".08" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')
+}).join('')
+const place = (id, r) => { if (r) Object.assign($(id).style, { left: r[0] + 'px', top: r[1] + 'px', width: r[2] + 'px', height: r[3] + 'px' }) }
+const widths = {}
+
+window.draw = (name, t) => {
+  const s = SCENES[name], step = s.steps.findLast(p => t >= p[0])
+  document.querySelectorAll('#strip span').forEach((e, i) => { e.className = i === s.mode ? 'on' : '' })
+  $('step').textContent = step?.[1] ?? ''; $('step').style.color = step?.[2] ?? INK
+  show('end', !!s.card); if (s.card) return
+  const over = t > (s.gone ?? 99), away = span(t, s.gone ?? 98, (s.gone ?? 98) + .3), open = s.opens ? span(t, s.opens, s.opens + .2) : 1
+  $('app').className = open > 0 ? 'on' : ''
+  place('board', s.board); place('claude', s.claude); show('claude', !!s.claude); show('notes', !!s.apps); show('web', !!s.apps)
+  show('board', open > 0 && away < 1); $('board').style.opacity = open * (1 - away); $('board').style.scale = .96 + .04 * open
+  $('tools').src = `dock-${s.talk || (s.ready && t > s.ready) ? 'live' : s.red && t > s.red ? 'red' : 'black'}.png`
+  show('stopper', !!s.follow && t > s.follow && open > 0); show('review', !!s.review && t > s.review[0] && t < s.review[1])
+  show('pop', !!s.menu && t > s.menu[0] && t < s.menu[1]); show('sheet', !!s.sheet && t > s.sheet[0] && t < s.sheet[1])
+  show('bar', over); show('scope', over); if (over) $('bar').src = t > s.use ? 'bar-use.png' : t > s.red ? 'bar-red.png' : 'bar-black.png'
+  const menu = t > (s.menuPage ?? 99), chat = s.log?.(t)
+  $('active').textContent = menu ? 'Browser' : s.apps ? 'Grapho' : open === 0 ? 'Finder' : chat?.on ? 'Terminal' : 'Grapho'
+  show('home', s.apps && !menu); show('menu', s.apps && menu); $('url').textContent = 'localhost:3000' + (menu ? '/menu' : '')
+  const g = s.grow && t > s.grow ? 1 : 0
+  $('go').style.cssText = `width:${132 + 72 * g}px;height:${40 + 16 * g}px;top:${392 - 8 * g}px;font-size:${13 + 9 * g}px`
+  $('ink').style.opacity = over ? 1 : 1 - away
+  $('ink').innerHTML = inked(over ? s.over : s.marks, t, over)
+  // The microphone, and the words as they are heard.
+  const said = s.speech?.find(p => t > p[0] && t < p[2]), loud = said && t < said[1]
+  for (const id of ['mic1', 'mic2']) {
+    show(id, t > (s.talk ?? 99) && (id === 'mic1' ? !over : over))
+    $(id).innerHTML = '<span>' + [.42, .72, 1, .65, .34].map((w, i) => `<i style="height:${3 + (loud ? 9 + 7 * Math.sin(t * 17 + i * 2) : 1) * w}px"></i>`).join('') + '</span>Stop mic'
+  }
+  show('says', !!said); if (said) { const words = said[3].split(' '); $('says').textContent = '“' + words.slice(0, Math.ceil(span(t, said[0], said[1] - .3) * words.length)).join(' ') + (t > said[1] - .3 ? '”' : '') }
+  if (chat) { $('input').className = chat.on ? 'on' : ''; put('input', chat.input); put('log', chat.log) }
+  const told = s.notes?.findLast(n => t > n[0] && t < n[0] + n[1]); show('told', !!told); if (told) { put('told', told[2]); $('told').style.left = s.board[0] + 'px'; $('told').style.width = s.board[2] + 'px' }
+  show('key', !!chat?.key); if (chat?.key) put('key', chat.key)
+  const [x, y] = cursor(s, t), click = s.clicks.find(c => t >= c[0] && t < c[0] + .35)
+  $('hand').lastElementChild.setAttribute('transform', `translate(${x} ${y})`)
+  const ripple = $('hand').firstElementChild; ripple.setAttribute('cx', x); ripple.setAttribute('cy', y); ripple.style.opacity = click ? 1 - (t - click[0]) / .35 : 0
+  // Talk live starts inside the Grapho window, then pulls back to the whole Mac.
+  const z = s.gone ? 1 - ease(span(t, s.full, s.full + 1.1)) : 0
+  $('desk').style.transform = `translate(${-140 * 1.28 * z}px,${-60 * 1.28 * z}px) scale(${1 + .28 * z})`; $('board').style.borderRadius = 12 * (1 - z) + 'px'
+}
+window.ready = async () => {
+  await document.fonts.ready
+  const pen = document.createElement('canvas').getContext('2d'); pen.font = '22px Inter'; pen.letterSpacing = '-0.44px'
+  for (const s of Object.values(SCENES)) for (const m of [...(s.marks ?? []), ...(s.over ?? [])]) if (m.text) widths[m.text] = pen.measureText(m.text).width
+  window.kept = await Promise.all(['bar-black', 'bar-red', 'bar-use', 'dock-black', 'dock-red', 'dock-live'].map(async n => { const i = new Image(); i.src = n + '.png'; await i.decode(); return i }))
+  await Promise.all([...document.images].filter(i => i.getAttribute('src')).map(i => i.decode()))
+  return Object.fromEntries(Object.entries(SCENES).map(([k, s]) => [k, { end: s.end, ...s.at }]))
+}
+</script>

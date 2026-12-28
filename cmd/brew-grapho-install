@@ -1,0 +1,73 @@
+#!/bin/sh
+# Homebrew's curl cannot authenticate a private GitHub release. Use the
+# existing gh login for that one file. Brew still checks the pinned SHA-256.
+set -eu
+umask 077
+repo=kalanpeace/grapho
+cask=kalanpeace/grapho/grapho
+die() { printf '%s\n' "$1" >&2; exit 1; }
+[ "$#" -eq 0 ] || die "Usage: brew grapho-install"
+[ "$(uname -sm)" = 'Darwin arm64' ] || die 'Use the macOS Apple silicon package.'
+# Homebrew filters XDG_RUNTIME_DIR into HOMEBREW_XDG_RUNTIME_DIR for
+# external commands. Also check the default location used by Finder.
+check_board() {
+    marker="$1/local-voice/board.json"
+    if [ -f "$marker" ]; then
+        pid=$(plutil -extract pid raw -o - "$marker" 2>/dev/null || true)
+        case "$pid" in
+            ''|*[!0-9]*) ;;
+            *) if kill -0 "$pid" 2>/dev/null; then die 'Finish or close your board before upgrading Grapho.'; fi ;;
+        esac
+    fi
+}
+preflight() {
+    check_board "$HOME/Library/Caches"
+    runtime=${XDG_RUNTIME_DIR:-${HOMEBREW_XDG_RUNTIME_DIR:-}}
+    if [ -n "$runtime" ]; then check_board "$runtime"; fi
+}
+preflight
+command -v gh >/dev/null || die 'Install the GitHub CLI with brew install gh, then sign in with gh auth login.'
+gh auth status --hostname github.com >/dev/null 2>&1 || die 'Sign in with gh auth login before installing this private build.'
+export HOMEBREW_NO_AUTO_UPDATE=1
+file="$(brew --repository kalanpeace/grapho)/Casks/grapho.rb"
+version=$(awk -F'"' '/^  version "/ {print $2}' "$file")
+expected=$(awk -F'"' '/^  sha256 "/ {print $2}' "$file")
+[ -n "$version" ] && [ "${#expected}" -eq 64 ] || die "Cannot read Grapho's pinned release."
+base=$(brew --cache)
+cache=$(brew --cache --cask "$cask")
+case "$cache" in
+    "$base"/*) ;;
+    *) die 'Could not determine the Homebrew cache location.' ;;
+esac
+verify() { [ -f "$1" ] && [ "$(shasum -a 256 "$1" | cut -d' ' -f1)" = "$expected" ]; }
+if ! verify "$cache"; then
+    [ ! -L "$cache" ] && [ ! -e "$cache" ] || die "Unexpected file in the Homebrew cache. Check $cache."
+    mkdir -p "$(dirname "$cache")"
+    tmp=$(mktemp -d "$(dirname "$cache")/.grapho.XXXXXXXX")
+    trap 'rm -f "$tmp/release.zip"; rmdir "$tmp"' EXIT
+    trap 'exit 1' HUP INT TERM
+    gh release download "v$version" --repo "$repo" --pattern Grapho-macOS-arm64.zip --output "$tmp/release.zip"
+    verify "$tmp/release.zip" || die 'Grapho download failed verification.'
+    mv "$tmp/release.zip" "$cache"
+fi
+preflight
+if brew list --cask --versions grapho >/dev/null 2>&1; then
+    brew upgrade --cask --appdir="$HOME/Applications" "$cask"
+else
+    brew install --cask --adopt --appdir="$HOME/Applications" "$cask"
+fi
+app="$HOME/Applications/Grapho.app"
+plist="$app/Contents/Info.plist"
+cli="$(brew --prefix)/bin/grapho"
+[ "$(plutil -extract CFBundleIdentifier raw -o - "$plist")" = com.kalanpeace.VoiceSketch ] || die 'Unexpected Grapho bundle.'
+[ "$(plutil -extract CFBundleShortVersionString raw -o - "$plist")" = "$version" ] || die 'Installed version differs from the tap.'
+codesign --verify --deep --strict "$app"
+for helper in voice-sketch-mac voice-sketch-worker; do
+    codesign --verify --strict "$app/Contents/Resources/$helper"
+done
+[ -x "$cli" ] && [ "$cli" -ef "$app/Contents/Resources/voice-sketch-mac" ] || die 'Homebrew command points outside the installed app.'
+# Verify without executing a downloaded helper before the first Finder launch.
+printf 'Grapho %s installed. Open %s in Finder before using the CLI.\n' "$version" "$app"
+if xattr -p com.apple.quarantine "$app" >/dev/null 2>&1; then
+    echo 'macOS may ask for approval. This private build uses local signing.'
+fi

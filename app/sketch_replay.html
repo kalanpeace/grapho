@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Voice sketch · Replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#192d29;font:15px/1.45 "Google Sans Flex",system-ui,sans-serif}
+main{max-width:1380px;margin:auto;padding:clamp(16px,4vw,60px)}header,footer,.controls{display:flex;align-items:center;gap:14px}
+header{justify-content:space-between;margin-bottom:24px}h1{margin:0;font-size:clamp(23px,3vw,34px);letter-spacing:-1.1px}
+small,time{font:12px ui-monospace,monospace;color:#586561}h2{margin:0 0 12px;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(265px,1fr);gap:24px}
+section{min-width:0}aside{min-height:0;display:flex;flex-direction:column}
+#list{overflow:auto;max-height:58vh;border-top:1px solid #cdd6cd}
+button,a{color:inherit;font:inherit;cursor:pointer}button{border:0;background:none}
+#list button{padding:12px 9px;width:100%;display:grid;grid-template-columns:63px 1fr;gap:6px;text-align:left;border-bottom:1px solid #d9dfd8;align-items:baseline}
+#list button:hover{background:#e6ece4}#list .current{background:#d1ebda}#list .say{font-weight:600}
+#page{border:1px solid #ccd5ca;border-radius:16px;background:#fcfbf7;overflow:hidden}
+canvas,img{display:block;width:100%;height:clamp(260px,47vh,630px);object-fit:contain}
+[hidden]{display:none!important}canvas{background-image:radial-gradient(#dbdbd5 1px,transparent 1px);background-size:20px 20px}
+#caption{padding:16px 20px;background:#1a3732;color:#fcfbf7;min-height:84px;font-size:18px;overflow-wrap:anywhere}
+.controls{margin:18px 0}input{width:100%;min-width:0;accent-color:#146758;cursor:ew-resize}
+#play{background:#146758;border-radius:24px;color:white;padding:9px 15px;min-width:88px;font-weight:600}
+#count{white-space:nowrap}footer{justify-content:space-between;flex-wrap:wrap}
+@media (max-width:790px){.grid{display:block}aside{margin-top:24px}#list{max-height:none}header{align-items:flex-start;flex-direction:column}canvas,img{height:36vh}.controls{gap:8px}}
+</style>
+</head><body><main>
+<header><h1>Voice sketch <span style="color:#66857a">/ Replay</span></h1><small id="date"></small></header>
+<div class="grid">
+<section>
+<div id="page"><canvas id="paper" aria-label="Sketch at the selected time"></canvas><img id="frame" hidden alt="Screen annotation"><div id="caption"></div></div>
+<div class="controls"><button id="play">Play</button><input type="range" aria-label="Recording time" id="seek" min="0" step="1"><time id="count"></time></div>
+<footer><small>Speech times are approximate. Select an event to jump to it.</small><button id="fit">Follow pen</button><a id="clip" hidden>Open screen clip</a></footer>
+</section>
+<aside><h2>Speech &amp; drawing</h2><div id="list"></div></aside>
+</div></main>
+<script id="session" type="application/json">SESSION_DATA</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {events,raw,frames,duration,created,transcript}=JSON.parse($('session').textContent);
+const paper=$('paper'),ctx=paper.getContext('2d'),seek=$('seek'),list=$('list'),image=$('frame');
+const size=events.find(e=>e.surface==='sketch'&&e.canvas)?.canvas||[920,580];
+[paper.width,paper.height]=size;
+// Marks start at their raw points. Moves and label edits apply as time passes.
+let offsets=new Map(),labels=new Map();
+// Positions count saved marks only, never a passing laser.
+function place(active,e,at){
+  const rows=[...active].filter(([id])=>id!==e.id),saved=rows.filter(([,v])=>v.op==='draw');
+  const before=at<saved.length?rows.indexOf(saved[at]):rows.length;
+  rows.splice(before,0,[e.id,e]);
+  active.clear();for(const [id,v] of rows)active.set(id,v);
+}
+const ms=t=>Math.floor(t/60000)+':'+String(Math.floor(t/1000)%60).padStart(2,'0')+'.'+Math.floor(t%1000/100);
+$('date').textContent=new Date(created).toLocaleString();
+seek.max=duration;
+let t=duration,playing=false,origin=0,last=-1;
+let follow=false;
+function viewFor(active,camera){
+  if(follow&&camera)return camera;
+  const marks=[...active.values()],latest=marks.at(-1);
+  if(!latest)return [0,0,1];
+  if(follow)return raw[latest.source_line-1].view||[0,0,1];
+  let x=Infinity,y=Infinity,u=-Infinity,v=-Infinity;
+  for(const e of marks){
+    const item=raw[e.source_line-1];
+    if(!item.extent)continue;
+    const label=labels.get(e.id),[a,b,c,d]=label?.extent||item.extent;
+    const [dx,dy]=!label&&offsets.get(e.id)||[0,0];
+    x=Math.min(x,a+dx);y=Math.min(y,b+dy);u=Math.max(u,c+dx);v=Math.max(v,d+dy);
+  }
+  if(x>18&&y>18&&u<paper.width-18&&v<paper.height-18)return [0,0,1];
+  const z=Math.min(1,paper.width/(u-x+100),paper.height/(v-y+100));
+  return [(u+x-paper.width/z)/2,(v+y-paper.height/z)/2,z];
+}
+function describe(e) {
+  if(e.reason==='screen_closed')return 'Overlay closed';
+  if(e.restored_line)return 'Restored '+e.type+' · '+e.id;
+  if(e.op==='say')return [e.text,e.translation].filter(Boolean).join(' · ');
+  if(e.op==='view')return 'Move across paper';
+  if(e.reason==='interact')return 'Use app';
+  if(e.op==='point')return 'Laser · '+e.id;
+  if(e.piece_of)return 'Rest of '+e.piece_of+' · '+e.id;
+  if(e.op==='draw')return ({box:'Box',arrow:'Arrow',pen:'Pen stroke',pin:'Point',text:'Text'}[e.type]||'Mark')+' · '+e.id;
+  return ({undo:'Undo',redo:'Redo',erase:'Erase',restore:'Restore',move:'Move',edit:'Edit label',clear:'Clear',record:'Record screen',stop:'Stop screen'}[e.op]||e.op)
+    +(e.target?' · '+e.target:'');
+}
+events.forEach((e,i)=>{
+  const b=document.createElement('button'),stamp=document.createElement('time'),label=document.createElement('span');
+  stamp.textContent=ms(e.start_ms);label.textContent=describe(e);b.className=e.op;
+  b.append(stamp,label);b.onclick=()=>{pause();paint(e.op==='draw'?e.end_ms:e.start_ms)};
+  list.appendChild(b);
+});
+function mark(e) {
+  ctx.save();
+  // Highlighter ink stays see-through, as on the board.
+  if(raw[e.source_line-1].marker)ctx.globalAlpha=.4;
+  ink(e);
+  ctx.restore();
+}
+function ink(e) {
+  const item=raw[e.source_line-1];
+  const free=e.assisted&&item.raw_points&&t<e.end_ms;
+  const pts=free?item.raw_points:item.points;
+  if(!pts?.length)return;
+  const [x,y]=pts[0], [x2,y2]=pts[pts.length-1];
+  const f=Math.max(0,Math.min(1,(t-e.start_ms)/Math.max(1,e.end_ms-e.start_ms)));
+  const u=x+f*(x2-x),v=y+f*(y2-y);
+  ctx.strokeStyle=e.color;ctx.lineWidth=e.stroke_px;ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.beginPath();
+  if(e.op==='point'){
+    let tip=pts[0];
+    for(const pt of pts){
+      if(pt[2]>t)break;
+      tip=pt;
+      if(pt[2]>=t-250)ctx.lineTo(pt[0],pt[1]);
+    }
+    ctx.strokeStyle=e.color||'#ef4444';ctx.lineWidth=e.stroke_px||3;ctx.stroke();
+    ctx.beginPath();ctx.arc(tip[0],tip[1],6,0,2*Math.PI);
+    ctx.fillStyle=ctx.strokeStyle;ctx.fill();
+    return;
+  }
+  if(e.type==='text'){
+    const size=e.font_px||22;ctx.font=size+'px system-ui, sans-serif';ctx.fillStyle=e.color;
+    (labels.get(e.id)?.text??item.text??'').split('\n').forEach((line,i)=>ctx.fillText(line,x,y+size*.876+i*size*1.3));
+    return;
+  }
+  if(e.type==='box'&&!free){
+    ctx.roundRect(Math.min(x,u),Math.min(y,v),Math.abs(u-x),Math.abs(v-y),7*(item.scale||1));
+    ctx.fillStyle=e.color+'17';ctx.fill();
+  }else if(e.type==='pin'){
+    ctx.arc(u,v,14,0,2*Math.PI);ctx.fillStyle=e.color+'33';ctx.fill();
+    ctx.moveTo(u+2,v);ctx.arc(u,v,2,0,2*Math.PI);
+  }else if(e.type==='arrow'){
+    ctx.moveTo(x,y);ctx.lineTo(u,v);
+    const angle=Math.atan2(v-y,u-x),len=Math.min(12*(item.scale||1)+e.stroke_px*1.5,Math.hypot(u-x,v-y)*.45);
+    for(const a of [angle+.52,angle-.52]){ctx.moveTo(u,v);ctx.lineTo(u-len*Math.cos(a),v-len*Math.sin(a))}
+  }else{
+    ctx.moveTo(x,y);
+    for(const [a,b,when] of pts){if(when>t)break;ctx.lineTo(a,b)}
+  }
+  ctx.stroke();
+}
+function paint(now){
+  t=Math.max(0,Math.min(duration,Math.round(now)));seek.value=t;
+  $('count').textContent=ms(t)+' / '+ms(duration);
+  const active=new Map(),all=new Map();offsets=new Map();labels=new Map();let speech='',clip=null,current=-1,camera=null;
+  for(let i=0;i<events.length;i++){
+    const e=events[i];if(e.start_ms>t)break;current=i;
+    if(e.op==='say'){speech=describe(e);continue}
+    if(e.op==='record')clip=e;
+    if(e.op==='stop')clip=null;
+    if(e.op==='view'||(e.op==='draw'&&e.surface==='sketch'))camera=e.view||[0,0,1];
+    if(e.surface!=='sketch')continue;
+    clip=null;
+    if(e.op==='point'&&e.id&&t<=e.end_ms)active.set(e.id,e);
+    if(e.op==='draw'){
+      all.set(e.id,e);
+      if(e.piece_of)place(active,e,e.at);else active.set(e.id,e);
+    }
+    if(e.op==='move'&&e.target){
+      const [dx,dy]=offsets.get(e.target)||[0,0],label=labels.get(e.target);
+      offsets.set(e.target,[dx+e.by[0],dy+e.by[1]]);
+      if(label)labels.set(e.target,{text:label.text,extent:label.extent.map((n,i)=>n+e.by[i%2])});
+    }
+    if(e.op==='edit'&&e.target)labels.set(e.target,{text:e.text,extent:e.extent});
+    if(e.op==='undo'||e.op==='erase')active.delete(e.target);
+    if(e.op==='redo'&&all.has(e.target))active.set(e.target,all.get(e.target));
+    if(e.op==='restore'&&all.has(e.target))place(active,all.get(e.target),e.at);
+    if(e.op==='clear')active.clear();
+  }
+  let shot=null;
+  if(clip){
+    const marks=frames.filter(f=>f.file.endsWith('.jpg')&&f.ms>=clip.start_ms);
+    shot=marks.filter(f=>f.ms<=t).at(-1)||marks.find(f=>f.ms-t<300);
+    if(shot&&image.getAttribute('src')!==shot.file)image.src=shot.file;
+    $('clip').href=clip.file;
+  }
+  $('clip').hidden=!clip||!frames.some(f=>f.file===clip.file);
+  paper.hidden=!!shot;image.hidden=!shot;
+  $('fit').hidden=!!shot;
+  if(!shot){
+    ctx.clearRect(0,0,paper.width,paper.height);
+    const [x,y,z]=viewFor(active,camera);
+    ctx.save();ctx.scale(z,z);ctx.translate(-x,-y);
+    for(const e of active.values()){
+      ctx.save();ctx.translate(...(offsets.get(e.id)||[0,0]));mark(e);ctx.restore();
+    }
+    ctx.restore();
+  }
+  $('caption').textContent=speech||(events.some(e=>e.op==='say')?'Waiting for speech…':transcript||'No spoken text');
+  if(current!==last){
+    list.children[last]?.classList.remove('current');
+    const b=list.children[current];b?.classList.add('current');
+    if(playing&&b)list.scrollTop=b.offsetTop-list.offsetTop-list.clientHeight/2;
+    last=current;
+  }
+}
+function pause(){playing=false;$('play').textContent='Play'}
+function tick(now){if(!playing)return;paint(now-origin);if(t>=duration)pause();else requestAnimationFrame(tick)}
+$('play').onclick=()=>{
+  if(playing){pause();return}
+  playing=true;$('play').textContent='Pause';origin=performance.now()-(t>=duration?0:t);
+  requestAnimationFrame(tick);
+};
+seek.oninput=()=>{pause();paint(+seek.value)};
+$('fit').onclick=()=>{follow=!follow;$('fit').textContent=follow?'Fit all':'Follow pen';paint(t)};
+paint(t);
+</script></body></html>

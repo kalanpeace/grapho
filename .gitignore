@@ -1,0 +1,20 @@
+.DS_Store
+.env
+.env.*
+.dev.vars*
+.wrangler/
+*.pem
+*.key
+*.p12
+.npmrc
+# data and generated output never go in git
+data/
+outputs/
+*.log
+# builds
+build/
+target/
+work/
+dist/
+__pycache__/
+*.py[cod]
