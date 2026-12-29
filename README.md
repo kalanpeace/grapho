@@ -25,15 +25,6 @@ Give it to your AI agent, and it can draw back.
 
 For Apple silicon Macs on macOS 26.
 
-<!--now-->
-This builds Grapho on your Mac. It needs the Xcode 26 command line tools and Rust.
-
-```sh
-git clone https://github.com/kalanpeace/grapho.git
-cd grapho && ./macos/VoiceSketch/install.sh
-open ~/Applications/Grapho.app
-```
-<!--release
 With [Homebrew](https://brew.sh):
 
 ```sh
@@ -42,7 +33,6 @@ brew install --cask kalanpeace/grapho/grapho
 ```
 
 Open Grapho from Applications. macOS blocks it the first time, because Apple hasn’t notarized it. Choose **Open Anyway** in **System Settings → Privacy & Security**.
--->
 
 To let your own chat draw back, [connect your agent](docs/guide.md#connect-your-agent).
 

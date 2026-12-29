@@ -51,19 +51,12 @@ The agent gets what you draw and type there, not a picture of your screen. You c
 
 To ask from your own chat, connect Grapho once. New chats can then look at the open board and draw on it. For Claude, this covers all your projects.
 
-<!--now-->
-```sh
-claude mcp add --scope user grapho -- ~/.local/bin/grapho mcp
-codex mcp add grapho -- ~/.local/bin/grapho mcp
-```
-<!--release
 ```sh
 claude mcp add --scope user grapho -- /opt/homebrew/bin/grapho mcp
 codex mcp add grapho -- /opt/homebrew/bin/grapho mcp
 ```
 
 If you built Grapho from source, use `~/.local/bin/grapho` instead.
--->
 
 Start a new chat and ask, “Look at my Grapho board. What’s missing?” The agent draws straight onto the board, and **⌘Z** takes it back. To approve each drawing first, turn off **Board → Live agent → Agents draw directly**.
 

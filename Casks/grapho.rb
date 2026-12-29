@@ -1,6 +1,6 @@
 cask "grapho" do
   version "1.0.0"
-  sha256 "9aa66c459df37e6e1cc542b6a123b049af8f52166e70248482707c1ab5a16865"
+  sha256 "4b51fa5d42723407de19b02e78d0cbd61f46d4185a5ed86898d040d41f7d1f48"
 
   url "https://github.com/kalanpeace/grapho/releases/download/v#{version}/Grapho-macOS-arm64.zip",
       verified: "github.com/kalanpeace/grapho/"

@@ -8,13 +8,9 @@ Grapho is an agent-driven whiteboard for Mac. Circle a detail while saying “mo
 
 Use an Apple silicon Mac with macOS 26 or later. Quit any previous board before upgrading. Existing sessions remain in your local library.
 
-<!--now-->
-There’s no download yet, so [build from source](#build-from-source).
-<!--release
 Follow [Install](../README.md#install) in the README, or [build from source](#build-from-source).
 
 To update, finish or close the open board and run `brew upgrade --cask grapho`. If you built Grapho from source before, [remove that copy](#remove-the-app) first, then [connect your agent](guide.md#connect-your-agent) again. Your boards stay.
--->
 
 The app itself needs no Python or Rust to run. Drawing, local speech and paper previews use system frameworks. Install FFmpeg separately for saved screen crops, frames and motion analysis. First use of Dictate may download the English speech model. Permissions may need review after a change of signature.
 
